@@ -26,9 +26,9 @@ import { calculateAttendancePercentage, predictStudentRisk } from "@/lib/ml-risk
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — UniSphereAI" },
+      { title: "Dashboard — UniSphere AI" },
       { name: "description", content: "Role-specific university dashboard with real-time metrics and ML insights." },
-      { property: "og:title", content: "Dashboard — UniSphereAI" },
+      { property: "og:title", content: "Dashboard — UniSphere AI" },
       { property: "og:description", content: "Role-specific university dashboard with real-time metrics and ML insights." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

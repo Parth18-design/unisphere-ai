@@ -6,12 +6,12 @@ import { useAuth } from "@/lib/auth";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "UniSphereAI — Intelligent University Management System" },
+      { title: "UniSphere AI — Intelligent University Management System" },
       {
         name: "description",
         content: "Unified university ERP with role-based dashboards, academic modules, and explainable ML student risk analytics.",
       },
-      { property: "og:title", content: "UniSphereAI — Intelligent University Management System" },
+      { property: "og:title", content: "UniSphere AI — Intelligent University Management System" },
       {
         property: "og:description",
         content: "Unified university ERP with role-based dashboards, academic modules, and explainable ML student risk analytics.",
@@ -34,7 +34,7 @@ function Index() {
             <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <GraduationCap className="size-5" />
             </div>
-            <span className="font-display text-lg font-bold tracking-tight">UniSphereAI</span>
+            <span className="font-display text-lg font-bold tracking-tight">UniSphere AI</span>
           </div>
           <div className="flex items-center gap-2">
             {!loading && user ? (

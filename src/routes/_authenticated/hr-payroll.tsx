@@ -19,9 +19,9 @@ import { calculateNetSalary } from "@/lib/ml-risk";
 export const Route = createFileRoute("/_authenticated/hr-payroll")({
   head: () => ({
     meta: [
-      { title: "HR & Payroll — UniSphereAI" },
+      { title: "HR & Payroll — UniSphere AI" },
       { name: "description", content: "Confidential employee salary records and monthly payroll processing." },
-      { property: "og:title", content: "HR & Payroll — UniSphereAI" },
+      { property: "og:title", content: "HR & Payroll — UniSphere AI" },
       { property: "og:description", content: "Confidential employee salary records and monthly payroll processing." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

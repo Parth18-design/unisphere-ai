@@ -14,9 +14,9 @@ import { ROLE_LABELS, useAuth } from "@/lib/auth";
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
     meta: [
-      { title: "Profile & Security — UniSphereAI" },
+      { title: "Profile & Security — UniSphere AI" },
       { name: "description", content: "Manage your university profile details and account password." },
-      { property: "og:title", content: "Profile & Security — UniSphereAI" },
+      { property: "og:title", content: "Profile & Security — UniSphere AI" },
       { property: "og:description", content: "Manage your university profile details and account password." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

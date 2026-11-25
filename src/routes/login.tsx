@@ -13,10 +13,10 @@ import { useAuth } from "@/lib/auth";
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "Sign In — UniSphereAI" },
-      { name: "description", content: "Sign in to your UniSphereAI university portal account." },
-      { property: "og:title", content: "Sign In — UniSphereAI" },
-      { property: "og:description", content: "Sign in to your UniSphereAI university portal account." },
+      { title: "Sign In — UniSphere AI" },
+      { name: "description", content: "Sign in to your UniSphere AI university portal account." },
+      { property: "og:title", content: "Sign In — UniSphere AI" },
+      { property: "og:description", content: "Sign in to your UniSphere AI university portal account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -57,7 +57,7 @@ function LoginPage() {
       return;
     }
     await refreshAuth();
-    toast.success("Welcome back to UniSphereAI");
+    toast.success("Welcome back to UniSphere AI");
     await navigate({ to: "/dashboard", replace: true });
   }
 
@@ -88,7 +88,7 @@ function LoginPage() {
           <GraduationCap className="size-6" />
         </div>
         <div>
-          <p className="font-display text-lg font-bold leading-none">UniSphereAI</p>
+          <p className="font-display text-lg font-bold leading-none">UniSphere AI</p>
           <p className="text-xs text-muted-foreground">University Management Portal</p>
         </div>
       </Link>

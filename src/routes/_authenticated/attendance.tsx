@@ -18,9 +18,9 @@ import { calculateAttendancePercentage } from "@/lib/ml-risk";
 export const Route = createFileRoute("/_authenticated/attendance")({
   head: () => ({
     meta: [
-      { title: "Attendance Management — UniSphereAI" },
+      { title: "Attendance Management — UniSphere AI" },
       { name: "description", content: "Mark and track subject-wise student attendance with duplicate prevention." },
-      { property: "og:title", content: "Attendance Management — UniSphereAI" },
+      { property: "og:title", content: "Attendance Management — UniSphere AI" },
       { property: "og:description", content: "Mark and track subject-wise student attendance with duplicate prevention." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

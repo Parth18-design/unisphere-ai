@@ -19,9 +19,9 @@ import { analyzeAcademicTrend, calculateGrade } from "@/lib/ml-risk";
 export const Route = createFileRoute("/_authenticated/exams")({
   head: () => ({
     meta: [
-      { title: "Examinations & Results — UniSphereAI" },
+      { title: "Examinations & Results — UniSphere AI" },
       { name: "description", content: "Create examinations, record internal/external marks, and view student results." },
-      { property: "og:title", content: "Examinations & Results — UniSphereAI" },
+      { property: "og:title", content: "Examinations & Results — UniSphere AI" },
       { property: "og:description", content: "Create examinations, record internal/external marks, and view student results." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
