@@ -14,10 +14,10 @@ import { useAuth } from "@/lib/auth";
 export const Route = createFileRoute("/register")({
   head: () => ({
     meta: [
-      { title: "Student Registration — UniSphere AI" },
-      { name: "description", content: "Self-register a new student account on UniSphere AI." },
-      { property: "og:title", content: "Student Registration — UniSphere AI" },
-      { property: "og:description", content: "Self-register a new student account on UniSphere AI." },
+      { title: "Student Registration — UniSphereAI" },
+      { name: "description", content: "Self-register a new student account on UniSphereAI." },
+      { property: "og:title", content: "Student Registration — UniSphereAI" },
+      { property: "og:description", content: "Self-register a new student account on UniSphereAI." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -92,7 +92,7 @@ function RegisterPage() {
 
     if (data.session) {
       await refreshAuth();
-      toast.success("Student account created! Welcome to UniSphere AI.");
+      toast.success("Student account created! Welcome to UniSphereAI.");
       await navigate({ to: "/dashboard", replace: true });
     } else {
       toast.success("Registration submitted. Please check your email to confirm your account.");
@@ -107,7 +107,7 @@ function RegisterPage() {
           <GraduationCap className="size-6" />
         </div>
         <div>
-          <p className="font-display text-lg font-bold leading-none">UniSphere AI</p>
+          <p className="font-display text-lg font-bold leading-none">UniSphereAI</p>
           <p className="text-xs text-muted-foreground">Student Self-Registration</p>
         </div>
       </Link>

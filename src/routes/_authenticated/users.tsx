@@ -20,9 +20,9 @@ import { createStaffAccount, updateUserRole } from "@/lib/admin.functions";
 export const Route = createFileRoute("/_authenticated/users")({
   head: () => ({
     meta: [
-      { title: "User Access Management — UniSphere AI" },
+      { title: "User Access Management — UniSphereAI" },
       { name: "description", content: "Admin-controlled staff account provisioning and server-side role management." },
-      { property: "og:title", content: "User Access Management — UniSphere AI" },
+      { property: "og:title", content: "User Access Management — UniSphereAI" },
       { property: "og:description", content: "Admin-controlled staff account provisioning and server-side role management." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

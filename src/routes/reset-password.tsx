@@ -11,10 +11,10 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Reset Password — UniSphere AI" },
-      { name: "description", content: "Set a new password for your UniSphere AI account." },
-      { property: "og:title", content: "Reset Password — UniSphere AI" },
-      { property: "og:description", content: "Set a new password for your UniSphere AI account." },
+      { title: "Reset Password — UniSphereAI" },
+      { name: "description", content: "Set a new password for your UniSphereAI account." },
+      { property: "og:title", content: "Reset Password — UniSphereAI" },
+      { property: "og:description", content: "Set a new password for your UniSphereAI account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -70,7 +70,7 @@ function ResetPasswordPage() {
           </CardTitle>
           <CardDescription>
             {isRecovery
-              ? "Enter a new password for your UniSphere AI account."
+              ? "Enter a new password for your UniSphereAI account."
               : "Open this page from the password recovery link sent to your email."}
           </CardDescription>
         </CardHeader>

@@ -19,9 +19,9 @@ import { calculateFeeStatus } from "@/lib/ml-risk";
 export const Route = createFileRoute("/_authenticated/fees")({
   head: () => ({
     meta: [
-      { title: "Fees & Receipts — UniSphere AI" },
+      { title: "Fees & Receipts — UniSphereAI" },
       { name: "description", content: "Student fee ledger, simulated payment history, and downloadable receipts." },
-      { property: "og:title", content: "Fees & Receipts — UniSphere AI" },
+      { property: "og:title", content: "Fees & Receipts — UniSphereAI" },
       { property: "og:description", content: "Student fee ledger, simulated payment history, and downloadable receipts." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

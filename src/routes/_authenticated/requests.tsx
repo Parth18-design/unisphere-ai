@@ -18,9 +18,9 @@ import { useAuth } from "@/lib/auth";
 export const Route = createFileRoute("/_authenticated/requests")({
   head: () => ({
     meta: [
-      { title: "Complaints & Leave Requests — UniSphere AI" },
+      { title: "Complaints & Leave Requests — UniSphereAI" },
       { name: "description", content: "Submit and track student complaints, academic requests, and leave applications." },
-      { property: "og:title", content: "Complaints & Leave Requests — UniSphere AI" },
+      { property: "og:title", content: "Complaints & Leave Requests — UniSphereAI" },
       { property: "og:description", content: "Submit and track student complaints, academic requests, and leave applications." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

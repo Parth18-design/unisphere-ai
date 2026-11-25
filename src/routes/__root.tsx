@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "UniSphere AI — University Management & Decision Support" },
+      { title: "UniSphereAI — University Management & Decision Support" },
       { name: "description", content: "Role-based university management system with academic analytics and explainable ML student risk prediction." },
-      { name: "author", content: "UniSphere AI" },
-      { property: "og:title", content: "UniSphere AI — University Management & Decision Support" },
+      { name: "author", content: "UniSphereAI" },
+      { property: "og:title", content: "UniSphereAI — University Management & Decision Support" },
       { property: "og:description", content: "Role-based university management system with academic analytics and explainable ML student risk prediction." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
