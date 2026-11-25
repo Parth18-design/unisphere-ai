@@ -2,6 +2,8 @@
 
 **Intelligent University Management & AI Decision Support System**
 
+Second-year B.Tech Computer Science & Engineering Software Engineering project.
+
 A role-based university management platform with eleven database-backed modules and
 an explainable, traditional machine-learning risk engine. Every dashboard figure is
 read from live application records — no hardcoded demo statistics.
@@ -15,7 +17,7 @@ read from live application records — no hardcoded demo statistics.
 | Framework | TanStack Start v1 (React 19, full-stack SSR) |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 + shadcn/ui primitives |
-| Database & auth | Lovable Cloud (Supabase) — Postgres, RLS, auth, private storage |
+| Database & auth | PostgreSQL (Supabase) — row-level security, JWT auth, private object storage |
 | Charts | Recharts |
 | Validation | Zod + React Hook Form |
 | Tests | Vitest + Testing Library |
@@ -116,24 +118,23 @@ npm run build             # production build
 
 ## Deployment
 
-**Lovable publish (default):** click **Publish → Publish changes** in the editor. The
-app, server functions and server routes go live from the published snapshot; database
-migrations and data apply immediately.
+**Managed hosting:** use the project editor's **Publish** action. The app, server
+functions and server routes go live from the published snapshot; database migrations
+and data apply immediately.
 
-**Self-hosting / Render:** the build output is a standard Node server. Follow
-[Self-hosting guide](https://docs.lovable.dev/tips-tricks/self-hosting), then set the
-`VITE_SUPABASE_*` environment variables from `.env.example` in your host's dashboard
-and run `npm run build` followed by the host's start command. Real payment processing
-is intentionally not wired up — fee payments are simulated records.
+**Self-hosting / Render:** the build output is a standard Node server. Set the
+`VITE_SUPABASE_*` environment variables from `.env.example` in your host's dashboard,
+then run `npm run build` and start the server with your host's start command. Real
+payment processing is intentionally not wired up — fee payments are simulated records.
 
-## GitHub workflow
+## Repository workflow
 
-1. In Lovable: **Project settings → Git → connect GitHub** (creates a private repository).
-2. Every change made in Lovable is committed and pushed to the synced branch automatically.
-3. Push your own commits to that branch and Lovable pulls them back into the editor.
+1. Connect the project to GitHub from **Project settings → Git** in the project editor
+   (this creates a private repository).
+2. Changes made in the editor are committed and pushed to the synced branch automatically.
+3. Push your own commits to that branch and the editor picks them up on the next sync.
 
 ## Academic note
 
-Built as a second-year B.Tech Computer Science & Engineering Software Engineering
-project. Functionality, reliability and presentation quality were prioritised over
-unnecessary complexity.
+Functionality, reliability and presentation quality were prioritised over unnecessary
+complexity.
