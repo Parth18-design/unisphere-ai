@@ -90,9 +90,7 @@ export function AppShell({ title, subtitle, children }: { title: string; subtitl
   const sidebarContent = (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex h-16 items-center gap-3 border-b border-sidebar-border px-5">
-        <div className="flex size-9 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-          <GraduationCap className="size-5" />
-        </div>
+        <img src="/logo.png" alt="UniSphere AI logo" className="size-9 rounded-lg" />
         <div className="min-w-0">
           <p className="font-display text-sm font-semibold tracking-tight">UniSphere AI</p>
           <p className="truncate text-xs text-sidebar-foreground/65">University ERP & ML</p>

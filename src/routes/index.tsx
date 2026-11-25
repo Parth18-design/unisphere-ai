@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BarChart3, Building2, CalendarCheck, GraduationCap, ShieldCheck } from "lucide-react";
+import { ArrowRight, BarChart3, Building2, CalendarCheck, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 
@@ -31,9 +31,7 @@ function Index() {
       <header className="border-b bg-card">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <GraduationCap className="size-5" />
-            </div>
+            <img src="/logo.png" alt="UniSphere AI logo" className="size-9 rounded-lg" />
             <span className="font-display text-lg font-bold tracking-tight">UniSphere AI</span>
           </div>
           <div className="flex items-center gap-2">
