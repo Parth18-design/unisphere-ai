@@ -118,21 +118,17 @@ npm run build             # production build
 
 ## Deployment
 
-**Managed hosting:** use the project editor's **Publish** action. The app, server
-functions and server routes go live from the published snapshot; database migrations
-and data apply immediately.
+### Deploying on Vercel
 
-**Self-hosting / Render:** the build output is a standard Node server. Set the
-`VITE_SUPABASE_*` environment variables from `.env.example` in your host's dashboard,
-then run `npm run build` and start the server with your host's start command. Real
-payment processing is intentionally not wired up — fee payments are simulated records.
+The Vite configuration targets Vercel via Nitro (`preset: "vercel"`), which Vercel detects automatically for TanStack Start apps.
 
-## Repository workflow
+1. **Set up PostgreSQL & auth:** Create a PostgreSQL/Supabase project and run the SQL migration in `drizzle/migrations/0000_unisphere_core_schema.sql`.
+2. **Import to Vercel:** In the Vercel dashboard, click **Add New → Project** and import your GitHub repository.
+3. **Configure environment variables:** In **Settings → Environment Variables**, add every key listed in `.env.example` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_PROJECT_ID`, and the `VITE_SUPABASE_*` copies).
+4. **Deploy:** Click **Deploy** — Vercel builds the client and server functions automatically.
+5. **Grant the first Admin:** Register a student account on the live site, then assign it the `admin` role in `public.user_roles` so it can create staff accounts.
 
-1. Connect the project to GitHub from **Project settings → Git** in the project editor
-   (this creates a private repository).
-2. Changes made in the editor are committed and pushed to the synced branch automatically.
-3. Push your own commits to that branch and the editor picks them up on the next sync.
+Real payment processing is intentionally not wired up — fee payments are simulated records.
 
 ## Academic note
 
