@@ -15,7 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { ROLE_LABELS, useAuth, type AppRole } from "@/lib/auth";
-import { createStaffAccount, updateUserRole } from "@/server/admin.functions";
+import { createStaffAccount, updateUserRole } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/users")({
   head: () => ({

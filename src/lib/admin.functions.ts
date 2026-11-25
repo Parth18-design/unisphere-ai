@@ -57,7 +57,6 @@ export const createStaffAccount = createServerFn({ method: "POST" })
 
     const userId = created.user.id;
 
-    // Ensure profile exists with department & phone
     await supabaseAdmin.from("profiles").upsert({
       id: userId,
       full_name: data.fullName.trim(),
@@ -66,14 +65,12 @@ export const createStaffAccount = createServerFn({ method: "POST" })
       department_id: data.departmentId || null,
     });
 
-    // Assign exact role server-side
     const { error: roleErr } = await supabaseAdmin.from("user_roles").upsert(
       { user_id: userId, role: data.role },
       { onConflict: "user_id,role" },
     );
     if (roleErr) throw new Error(roleErr.message);
 
-    // Create faculty profile if faculty or hod
     if (data.role === "faculty" || data.role === "hod") {
       const empId =
         data.employeeId?.trim() ||
