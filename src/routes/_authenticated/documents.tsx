@@ -36,7 +36,26 @@ const ALLOWED_MIME_TYPES = new Set([
   "image/jpeg",
   "text/csv",
 ]);
+const EXTENSION_TO_MIME: Record<string, string> = {
+  ".pdf": "application/pdf",
+  ".doc": "application/msword",
+  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".csv": "text/csv",
+};
 const MAX_BYTES = 10 * 1024 * 1024;
+
+function resolveAllowedMimeType(file: File): string | null {
+  if (file.type && ALLOWED_MIME_TYPES.has(file.type)) return file.type;
+  const dot = file.name.lastIndexOf(".");
+  if (dot >= 0) {
+    const ext = file.name.slice(dot).toLowerCase();
+    if (ext in EXTENSION_TO_MIME) return EXTENSION_TO_MIME[ext] ?? null;
+  }
+  return null;
+}
 
 function DocumentsPage() {
   const { user, hasAnyRole } = useAuth();
@@ -63,7 +82,8 @@ function DocumentsPage() {
       toast.error("Provide a document title and select a valid file.");
       return;
     }
-    if (!ALLOWED_MIME_TYPES.has(file.type)) {
+    const resolvedMime = resolveAllowedMimeType(file);
+    if (!resolvedMime) {
       toast.error("Unsupported file type. Allowed: PDF, DOC, DOCX, PNG, JPG, CSV.");
       return;
     }
@@ -82,7 +102,9 @@ function DocumentsPage() {
           : ["admin", accessScope];
 
     setUploading(true);
-    const { error: uploadErr } = await supabase.storage.from("university-documents").upload(filePath, file);
+    const { error: uploadErr } = await supabase.storage
+      .from("university-documents")
+      .upload(filePath, file, { contentType: resolvedMime });
     if (uploadErr) {
       setUploading(false);
       toast.error(uploadErr.message);
@@ -95,7 +117,7 @@ function DocumentsPage() {
       file_path: filePath,
       file_name: file.name,
       file_size: file.size,
-      mime_type: file.type,
+      mime_type: resolvedMime,
       allowed_roles: allowedRoles,
       uploaded_by: user.id,
     });

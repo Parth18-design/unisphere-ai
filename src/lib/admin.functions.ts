@@ -65,6 +65,12 @@ export const createStaffAccount = createServerFn({ method: "POST" })
       department_id: data.departmentId || null,
     });
 
+    // Clean up any default student role/profile created by the auth signup trigger for staff accounts
+    if (data.role !== "student") {
+      await supabaseAdmin.from("user_roles").delete().eq("user_id", userId);
+      await supabaseAdmin.from("student_profiles").delete().eq("profile_id", userId);
+    }
+
     const { error: roleErr } = await supabaseAdmin.from("user_roles").upsert(
       { user_id: userId, role: data.role },
       { onConflict: "user_id,role" },
@@ -103,6 +109,9 @@ export const updateUserRole = createServerFn({ method: "POST" })
       _role: "admin",
     });
     if (!isAdmin) throw new Error("Forbidden: Only administrators can update roles.");
+    if (data.targetUserId === context.userId && data.newRole !== "admin") {
+      throw new Error("You cannot remove your own Administrator role.");
+    }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -112,5 +121,25 @@ export const updateUserRole = createServerFn({ method: "POST" })
       .insert({ user_id: data.targetUserId, role: data.newRole });
 
     if (error) throw new Error(error.message);
+
+    // Ensure faculty_profiles row exists when promoting a user to faculty or hod
+    if (data.newRole === "faculty" || data.newRole === "hod") {
+      const { data: prof } = await supabaseAdmin
+        .from("profiles")
+        .select("department_id")
+        .eq("id", data.targetUserId)
+        .maybeSingle();
+      const empId = `FAC-${new Date().getFullYear()}-${data.targetUserId.replace(/-/g, "").slice(0, 5).toUpperCase()}`;
+      await supabaseAdmin.from("faculty_profiles").upsert(
+        {
+          profile_id: data.targetUserId,
+          employee_id: empId,
+          department_id: prof?.department_id ?? null,
+          designation: data.newRole === "hod" ? "Professor & HOD" : "Assistant Professor",
+        },
+        { onConflict: "profile_id" },
+      );
+    }
+
     return { success: true };
   });

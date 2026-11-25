@@ -68,6 +68,18 @@ function FeesPage() {
     },
   });
 
+  const { data: payments = [] } = useQuery({
+    queryKey: ["fee-payments"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("fee_payments")
+        .select("*, fee_records(academic_term, student_profiles(enrollment_number, profiles(full_name)))")
+        .order("paid_at", { ascending: false })
+        .limit(50);
+      return data ?? [];
+    },
+  });
+
   async function handleCreateFee(e: FormEvent) {
     e.preventDefault();
     const total = Number(totalAmount);
@@ -121,6 +133,7 @@ function FeesPage() {
     setPayTarget(null);
     setPayAmount("");
     await queryClient.invalidateQueries({ queryKey: ["fee-records"] });
+    await queryClient.invalidateQueries({ queryKey: ["fee-payments"] });
   }
 
   function downloadStatement(f: (typeof feeRecords)[number]) {
@@ -285,6 +298,54 @@ function FeesPage() {
                       </TableRow>
                     );
                   })
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Payment History ({payments.length})</CardTitle>
+          <CardDescription>Recorded simulated fee payment receipts</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Receipt #</TableHead>
+                  <TableHead>Student</TableHead>
+                  <TableHead>Term</TableHead>
+                  <TableHead>Method</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead>Date</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {payments.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={6} className="py-6 text-center text-sm text-muted-foreground">
+                      No payments recorded yet.
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  payments.map((p) => (
+                    <TableRow key={p.id}>
+                      <TableCell className="font-mono text-xs font-medium">{p.receipt_number}</TableCell>
+                      <TableCell>
+                        {p.fee_records?.student_profiles?.profiles?.full_name ?? "Student"} (
+                        {p.fee_records?.student_profiles?.enrollment_number ?? "—"})
+                      </TableCell>
+                      <TableCell>{p.fee_records?.academic_term ?? "—"}</TableCell>
+                      <TableCell className="text-xs text-muted-foreground">{p.payment_method}</TableCell>
+                      <TableCell className="font-semibold">₹{Number(p.amount).toLocaleString("en-IN")}</TableCell>
+                      <TableCell className="text-xs text-muted-foreground">
+                        {new Date(p.paid_at).toLocaleDateString()}
+                      </TableCell>
+                    </TableRow>
+                  ))
                 )}
               </TableBody>
             </Table>

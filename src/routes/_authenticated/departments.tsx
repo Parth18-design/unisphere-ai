@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -44,7 +45,7 @@ function DepartmentsPage() {
       const [deptsRes, studentsRes, facultyRes, subjectsRes] = await Promise.all([
         supabase.from("departments").select("*").order("code"),
         supabase.from("student_profiles").select("department_id"),
-        supabase.from("faculty_profiles").select("department_id"),
+        supabase.from("faculty_profiles").select("id, profile_id, department_id, employee_id, profiles(full_name)"),
         supabase.from("subjects").select("department_id"),
       ]);
       return {
@@ -55,6 +56,19 @@ function DepartmentsPage() {
       };
     },
   });
+
+  async function handleAssignHod(deptId: string, profileId: string) {
+    const { error } = await supabase
+      .from("departments")
+      .update({ hod_profile_id: profileId === "unassigned" ? null : profileId })
+      .eq("id", deptId);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Department HOD updated.");
+    await queryClient.invalidateQueries({ queryKey: ["departments-stats"] });
+  }
 
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
@@ -124,6 +138,7 @@ function DepartmentsPage() {
           const studentCount = (data?.students ?? []).filter((s) => s.department_id === dept.id).length;
           const facultyCount = (data?.faculty ?? []).filter((f) => f.department_id === dept.id).length;
           const subjectCount = (data?.subjects ?? []).filter((s) => s.department_id === dept.id).length;
+          const currentHod = (data?.faculty ?? []).find((f) => f.profile_id === dept.hod_profile_id);
 
           return (
             <Card key={dept.id}>
@@ -135,7 +150,7 @@ function DepartmentsPage() {
                 <CardTitle className="pt-2 text-base">{dept.name}</CardTitle>
                 <CardDescription>{dept.description || "Academic department"}</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-3">
                 <div className="grid grid-cols-3 gap-2 rounded-lg border bg-muted/30 p-3 text-center">
                   <div>
                     <p className="font-display text-lg font-bold">{studentCount}</p>
@@ -149,6 +164,29 @@ function DepartmentsPage() {
                     <p className="font-display text-lg font-bold">{subjectCount}</p>
                     <p className="text-[11px] text-muted-foreground">Subjects</p>
                   </div>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xs font-medium text-muted-foreground">Head of Department (HOD)</p>
+                  {canManage ? (
+                    <Select
+                      value={dept.hod_profile_id ?? "unassigned"}
+                      onValueChange={(val) => void handleAssignHod(dept.id, val)}
+                    >
+                      <SelectTrigger className="h-8 text-xs">
+                        <SelectValue placeholder="Assign HOD" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="unassigned">Unassigned</SelectItem>
+                        {(data?.faculty ?? []).map((f) => (
+                          <SelectItem key={f.profile_id} value={f.profile_id}>
+                            {f.profiles?.full_name || f.employee_id}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  ) : (
+                    <p className="text-sm font-medium">{currentHod?.profiles?.full_name ?? "Not assigned"}</p>
+                  )}
                 </div>
               </CardContent>
             </Card>

@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { calculateGrade } from "@/lib/ml-risk";
+import { analyzeAcademicTrend, calculateGrade } from "@/lib/ml-risk";
 
 export const Route = createFileRoute("/_authenticated/exams")({
   head: () => ({
@@ -141,6 +141,43 @@ function ExamsPage() {
 
   return (
     <AppShell title="Examinations & Results" subtitle="Internal/external mark sheets and automatic grade calculation">
+      {results.length > 0 && (() => {
+        const bySem = new Map<number, number[]>();
+        for (const r of results) {
+          const sem = r.examinations?.semester ?? 1;
+          const list = bySem.get(sem) ?? [];
+          list.push(Number(r.total_marks ?? 0));
+          bySem.set(sem, list);
+        }
+        const semAverages = [...bySem.entries()].map(([semester, scores]) => ({
+          semester,
+          average: scores.reduce((a, b) => a + b, 0) / scores.length,
+        }));
+        const summary = analyzeAcademicTrend(semAverages);
+        return (
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Card>
+              <CardContent className="p-4">
+                <p className="text-xs text-muted-foreground">Overall Result Average</p>
+                <p className="mt-1 font-display text-2xl font-bold">{summary.overallAverage}%</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-4">
+                <p className="text-xs text-muted-foreground">Performance Trend</p>
+                <p className="mt-1 font-display text-2xl font-bold capitalize">{summary.trend}</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-4">
+                <p className="text-xs text-muted-foreground">Semesters Evaluated</p>
+                <p className="mt-1 font-display text-2xl font-bold">{semAverages.length}</p>
+              </CardContent>
+            </Card>
+          </div>
+        );
+      })()}
+
       {canManage && (
         <div className="flex justify-end">
           <Dialog open={examOpen} onOpenChange={setExamOpen}>
